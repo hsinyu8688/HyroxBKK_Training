@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>HYROX BKK 訓練追蹤</title>
+<meta name="theme-color" content="#050505" />
+<link rel="manifest" href="manifest.json" />
+<style>
+:root{--bg:#050505;--card:#151515;--text:#fff;--muted:#aaa;--yellow:#ffd400;--blue:#286cff;--red:#ff3b30;--green:#10a64a;--purple:#8a4cff;--line:#2b2b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",Arial,sans-serif}header{padding:22px 18px 12px;position:sticky;top:0;background:linear-gradient(#050505 85%,transparent);z-index:3}h1{margin:0;font-size:28px;line-height:1;font-weight:900;letter-spacing:.5px}.sub{color:var(--yellow);font-weight:700;margin-top:8px}.race{float:right;border:1px solid var(--yellow);border-radius:14px;padding:8px 12px;text-align:center;color:var(--yellow);font-weight:800}.wrap{padding:0 14px 110px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.num{font-size:30px;font-weight:900}.bar{height:10px;background:#333;border-radius:99px;overflow:hidden;margin-top:8px}.bar>span{display:block;height:100%;background:var(--yellow);width:0}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#111;color:#ddd;border-radius:999px;padding:9px 13px;font-weight:700}.tab.active{background:var(--yellow);color:#000}.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}.day.today{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow) inset}.date{display:flex;justify-content:space-between;align-items:center;gap:8px}.date b{font-size:18px}.phase{font-size:12px;color:#111;background:var(--yellow);padding:4px 8px;border-radius:999px;font-weight:800}.work{margin-top:10px;line-height:1.55}.tag{display:inline-block;border-radius:999px;padding:3px 8px;margin:3px 4px 3px 0;font-size:13px;font-weight:800}.end{background:#eaf0ff;color:var(--blue)}.str{background:#ffe9e7;color:var(--red)}.hyb{background:#f0e8ff;color:var(--purple)}.run{background:#e7f7ed;color:var(--green)}.rest{background:#eee;color:#333}.uta{background:#ffeaea;color:#d00}.actions{display:grid;gap:8px;margin-top:12px}label{display:flex;align-items:center;gap:10px;background:#0b0b0b;border:1px solid #2a2a2a;border-radius:12px;padding:10px}input[type=checkbox]{width:22px;height:22px;accent-color:#ffd400}.note{width:100%;min-height:54px;background:#0b0b0b;color:#fff;border:1px solid #333;border-radius:12px;padding:10px;font-size:15px}.footerNav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}.footerNav button{border:0;border-radius:12px;background:#222;color:#fff;padding:12px 6px;font-weight:800}.footerNav button.primary{background:var(--yellow);color:#000}.small{color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none}.tip{border-left:4px solid var(--yellow);padding:10px 12px;background:#101010;border-radius:10px;margin:10px 0}.done{opacity:.55}.done .work{text-decoration:line-through}.install{display:none;margin-top:10px;background:var(--yellow);color:#000;border:0;border-radius:12px;padding:10px 12px;font-weight:900}
+</style>
+</head>
+<body>
+<header>
+  <div class="race">8/13<br>RACE DAY</div>
+  <h1>HYROX<br>BANGKOK 2026</h1>
+  <div class="sub">完賽目標｜Wall Ball 不 No Rep</div>
+  <button id="installBtn" class="install">加入手機主畫面</button>
+</header>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="small">完成進度</div><div class="num" id="pct">0%</div><div class="bar"><span id="bar"></span></div></div>
+    <div class="stat"><div class="small">距離比賽</div><div class="num" id="daysLeft">--</div><div class="small">天</div></div>
+  </div>
+  <div class="tabs"><button class="tab active" data-filter="all">全部</button><button class="tab" data-filter="today">今天</button><button class="tab" data-filter="todo">未完成</button><button class="tab" data-filter="wall">Wall Ball</button><button class="tab" data-filter="raceweek">Race Week</button></div>
+  <div class="tip">每天打勾即可追蹤。重點不是練爆，是穩定完成、Wall Ball 品質優先。</div>
+  <main id="list"></main>
+</div>
+<nav class="footerNav"><button id="reset">重設</button><button id="export">匯出紀錄</button><button class="primary" id="todayBtn">看今天</button></nav>
+<script>
+const plan = [
+['2026-07-02','四','Phase 1','F45 抗阻力','維持肌力','str'],['2026-07-03','五','Phase 1','F45 綜合訓練','綜合體能','hyb'],['2026-07-04','六','Phase 1','休息','好好休息・恢復','rest'],['2026-07-05','日','Phase 1','休息','好好休息・恢復','rest'],
+['2026-07-06','一','Phase 1','F45 有氧','有氧耐力・心肺','end'],['2026-07-07','二','Phase 1','F45 抗阻力 + Easy Run 5km','增加跑步耐力','str run'],['2026-07-08','三','Phase 1','F45 有氧 + Wall Ball 20顆×5組','深蹲到位、完全站直、球碰 Target','end wall'],['2026-07-09','四','Phase 1','F45 抗阻力','維持肌力','str'],['2026-07-10','五','Phase 1','F45 綜合訓練','綜合體能','hyb'],['2026-07-11','六','Phase 1','休息','休息 / 生活優先','rest'],['2026-07-12','日','Phase 1','休息','休息 / 生活優先','rest'],
+['2026-07-13','一','Phase 1','F45 有氧','有氧耐力・心肺','end'],['2026-07-14','二','Phase 1','F45 抗阻力 + Easy Run 5–6km','增加跑步耐力','str run'],['2026-07-15','三','Phase 1','F45 有氧 + Wall Ball 20顆×5組','Wall Ball 技術','end wall'],['2026-07-16','四','Phase 1','F45 抗阻力','維持肌力','str'],['2026-07-17','五','Phase 1','F45 綜合訓練','綜合體能','hyb'],['2026-07-18','六','Phase 1','UTA 上課全日','調整為休息或輕鬆活動','uta rest'],['2026-07-19','日','Phase 1','UTA 上課全日','調整為休息或輕鬆活動','uta rest'],
+['2026-07-20','一','Phase 2','F45 有氧','有氧耐力・心肺','end'],['2026-07-21','二','Phase 2','F45 抗阻力','維持肌力','str'],['2026-07-22','三','Phase 2','F45 有氧 + Wall Ball 25顆×4組','逐步增加，品質優先','end wall'],['2026-07-23','四','Phase 2','F45 抗阻力','維持肌力','str'],['2026-07-24','五','F45 綜合訓練','強度控制 80–90%','hyb'],['2026-07-25','六','Phase 2','長跑 6–8km Easy Run','依體能調整','run'],['2026-07-26','日','Phase 2','HYROX Mini 模擬①','1km Run + 500m Row + 1km Run + 50 Wall Ball','run wall'],
+['2026-07-27','一','Phase 2','F45 有氧','有氧耐力・心肺','end'],['2026-07-28','二','Phase 2','F45 抗阻力','維持肌力','str'],['2026-07-29','三','Phase 2','F45 有氧 + Wall Ball 25–30顆×4組','Wall Ball 提升耐力','end wall'],['2026-07-30','四','Phase 2','F45 抗阻力','維持肌力','str'],['2026-07-31','五','Phase 2','F45 綜合訓練','強度控制 80–90%','hyb'],['2026-08-01','六','Phase 2','長跑 7–9km Easy Run','提升跑步耐力','run'],['2026-08-02','日','Phase 2','HYROX Mini 模擬②','1km Run + 50 Lunges + 1km Run + 50 Wall Ball','run wall'],
+['2026-08-03','一','Phase 3','F45 有氧 70%','開始減量','end raceweek'],['2026-08-04','二','Phase 3','Easy Run 5km','輕鬆跑，保持節奏','run raceweek'],['2026-08-05','三','Phase 3','Wall Ball 20顆×3組','品質優先，避免 No Rep','wall raceweek'],['2026-08-06','四','Phase 3','F45 抗阻力 70%','不力竭','str raceweek'],['2026-08-07','五','Phase 3','休息或輕鬆活動','恢復為主','rest raceweek'],['2026-08-08','六','Phase 3','Easy Run 4–6km','輕鬆跑','run raceweek'],['2026-08-09','日','Phase 3','動態伸展或散步','放鬆、調整狀態','rest raceweek'],
+['2026-08-10','一','Phase 3','F45 有氧 60%','非常輕鬆','end raceweek'],['2026-08-11','二','Phase 3','Easy Run 3–4km','非常輕鬆','run raceweek'],['2026-08-12','三','Phase 3','休息或輕鬆活動','早睡、補水、調整心態','rest raceweek'],['2026-08-13','四','Race Day','HYROX BANGKOK','專注節奏、穩定呼吸、完成 8 站','raceweek']
+];
+const key='hyrox-bkk-progress-v1'; let state=JSON.parse(localStorage.getItem(key)||'{}'); let filter='all';
+function fmt(d){const [y,m,day]=d.split('-');return `${m}/${day}`.replace(/^0/,'').replace('/0','/')}
+function cls(t){if(t.includes('wall'))return 'wall'; if(t.includes('run'))return 'run'; if(t.includes('str'))return 'str'; if(t.includes('hyb'))return 'hyb'; if(t.includes('uta'))return 'uta'; if(t.includes('rest'))return 'rest'; if(t.includes('end'))return 'end'; return 'hyb'}
+function render(){const today=new Date().toISOString().slice(0,10); const list=document.getElementById('list'); list.innerHTML=''; let done=0,total=plan.length;
+plan.forEach((p,i)=>{if(state[p[0]]?.done) done++;}); document.getElementById('pct').textContent=Math.round(done/total*100)+'%'; document.getElementById('bar').style.width=Math.round(done/total*100)+'%';
+const race=new Date('2026-08-13T00:00:00'); const now=new Date(); document.getElementById('daysLeft').textContent=Math.max(0,Math.ceil((race-now)/86400000));
+plan.forEach(p=>{const isDone=!!state[p[0]]?.done; const isToday=p[0]===today; if(filter==='today'&&!isToday)return; if(filter==='todo'&&isDone)return; if(filter==='wall'&&!p[5].includes('wall'))return; if(filter==='raceweek'&&!p[5].includes('raceweek'))return;
+const el=document.createElement('section'); el.className='day '+(isToday?'today ':'')+(isDone?'done':''); el.innerHTML=`<div class="date"><b>${fmt(p[0])}（${p[1]}）</b><span class="phase">${p[2]}</span></div><div class="work"><span class="tag ${cls(p[5])}">${p[3]}</span><br><span class="small">${p[4]}</span></div><div class="actions"><label><input type="checkbox" ${isDone?'checked':''} data-done="${p[0]}"> 今天完成</label><textarea class="note" placeholder="今天狀態 / Wall Ball No Rep 次數 / 心情" data-note="${p[0]}">${state[p[0]]?.note||''}</textarea></div>`; list.appendChild(el);});
+}
+document.addEventListener('change',e=>{if(e.target.dataset.done){state[e.target.dataset.done]={...(state[e.target.dataset.done]||{}),done:e.target.checked};localStorage.setItem(key,JSON.stringify(state));render();}});
+document.addEventListener('input',e=>{if(e.target.dataset.note){state[e.target.dataset.note]={...(state[e.target.dataset.note]||{}),note:e.target.value};localStorage.setItem(key,JSON.stringify(state));}});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render();});
+document.getElementById('todayBtn').onclick=()=>{filter='today';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.filter==='today'));render();};
+document.getElementById('reset').onclick=()=>{if(confirm('確定清空所有紀錄？')){state={};localStorage.setItem(key,'{}');render();}};
+document.getElementById('export').onclick=()=>{const rows=plan.map(p=>`${p[0]} ${p[1]} ${p[3]} | ${state[p[0]]?.done?'完成':'未完成'} | ${state[p[0]]?.note||''}`).join('\n'); navigator.clipboard.writeText(rows); alert('已複製訓練紀錄');};
+let deferredPrompt; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='inline-block'}); document.getElementById('installBtn').onclick=()=>{if(deferredPrompt) deferredPrompt.prompt();};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js'); render();
+</script>
+</body></html>
