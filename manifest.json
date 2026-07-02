@@ -1,1 +1,16 @@
-{"name":"HYROX BKK Training","short_name":"HYROX BKK","start_url":"./index.html","display":"standalone","background_color":"#050505","theme_color":"#050505","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "HYROX BKK Coach",
+  "short_name": "HYROX BKK",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#f7c600",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

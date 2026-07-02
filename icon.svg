@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#050505"/><text x="256" y="210" font-size="92" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="900">HYROX</text><text x="256" y="315" font-size="72" text-anchor="middle" fill="#ffd400" font-family="Arial" font-weight="900">BKK</text><text x="256" y="390" font-size="52" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="900">8/13</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#090909"/>
+<circle cx="256" cy="256" r="176" fill="none" stroke="#f7c600" stroke-width="36"/>
+<text x="256" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" font-weight="900" fill="#f7c600">HYROX</text>
+<text x="256" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="900" fill="#fff">BKK</text>
+</svg>
