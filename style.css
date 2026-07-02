@@ -1,0 +1,42 @@
+:root{
+  --bg:#090909;--card:#171717;--card2:#202020;--text:#fff;--muted:#a8a8a8;
+  --yellow:#f7c600;--green:#46d369;--red:#ff5f57;--line:#2b2b2b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#24220b,#090909 45%);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}
+.app{max-width:920px;margin:0 auto;padding:18px;padding-bottom:40px}
+.hero{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px;border-radius:28px;
+  background:linear-gradient(135deg,#f7c600,#ffdf4d);color:#111;margin-bottom:16px;box-shadow:0 20px 60px rgba(247,198,0,.18)}
+.eyebrow{margin:0 0 6px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:12px}
+h1{margin:0;font-size:30px;line-height:1}
+.sub{margin:8px 0 0;font-weight:700}
+.countdown{min-width:86px;height:86px;border-radius:26px;background:#111;color:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.countdown span{font-size:34px;font-weight:900;line-height:1}
+.countdown small{color:#fff;font-weight:700}
+.grid.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:rgba(23,23,23,.92);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.center{text-align:center}.card h3{margin:0 0 10px}.card h2{margin:8px 0 14px;font-size:22px}.date,.tip{color:var(--muted);margin:0 0 10px}
+.ring{width:128px;height:128px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--yellow) 0deg,#333 0deg);font-size:28px;font-weight:900}
+.ring span{background:#111;border-radius:50%;width:94px;height:94px;display:grid;place-items:center}
+button{border:0;border-radius:16px;background:var(--yellow);color:#111;font-weight:900;padding:12px 16px;cursor:pointer}
+button.ghost{background:#2b2b2b;color:#fff}button.mini{padding:7px 10px;border-radius:12px;font-size:12px}button.close{float:right;background:#333;color:#fff;border-radius:50%;width:32px;height:32px;padding:0}
+.today-actions{display:flex;gap:10px;flex-wrap:wrap}.section-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.section-title span{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stats div{background:#101010;border-radius:18px;padding:14px;text-align:center}.stats b{display:block;font-size:24px;color:var(--yellow)}.stats small{color:var(--muted)}
+.calendar{display:grid;gap:10px}.day{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;background:#101010;border:1px solid #282828;border-radius:18px;padding:12px}
+.day.done{border-color:rgba(70,211,105,.6);background:rgba(70,211,105,.08)}
+.day.race{border-color:var(--yellow);background:rgba(247,198,0,.12)}
+.day.uta{opacity:.85;background:#1f1f1f}.dow{color:var(--yellow);font-weight:900;font-size:12px}.dnum{font-weight:900}.workout{font-weight:700}.tag{font-size:12px;color:var(--muted);margin-top:3px}
+.check{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#2a2a2a;color:#fff;font-weight:900}.done .check{background:var(--green);color:#111}
+.log-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+label{display:grid;gap:6px;color:var(--muted);font-size:13px}input,textarea,select{width:100%;border:1px solid #333;background:#0f0f0f;color:#fff;border-radius:14px;padding:12px;font:inherit}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gear{display:flex;gap:8px;align-items:center;background:#101010;border-radius:14px;padding:10px}.gear input{width:auto}
+.badges{display:flex;flex-wrap:wrap;gap:10px}.badge{background:#101010;border:1px solid #333;border-radius:999px;padding:10px 12px;color:#777;font-weight:800}.badge.active{color:#111;background:var(--yellow);border-color:var(--yellow)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);padding:16px;align-items:end;z-index:9}.modal.show{display:flex}
+.modal-card{width:100%;max-width:620px;margin:0 auto;background:#171717;border:1px solid #333;border-radius:26px;padding:18px;display:grid;gap:12px}
+@media(max-width:720px){
+  .grid.two{grid-template-columns:1fr}.hero{border-radius:24px}.stats{grid-template-columns:repeat(2,1fr)}
+  .day{grid-template-columns:72px 1fr auto}.checklist{grid-template-columns:1fr}.log-row{grid-template-columns:1fr}
+}
